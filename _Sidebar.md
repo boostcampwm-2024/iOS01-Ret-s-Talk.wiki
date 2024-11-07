@@ -8,6 +8,7 @@
 
 ### 📃 백로그
 - [백로그](https://github.com/orgs/boostcampwm-2024/projects/121)
+- [데일리스크럼&회의록](https://level-mole-239.notion.site/129124f2c5a481cebb50e2ec49310ba2)
 
 ### 🪢 팀 기록
 - [[📝 회의록|📝 회의록]]
