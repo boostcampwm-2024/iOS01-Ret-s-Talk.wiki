@@ -1,3 +1,7 @@
+<img src="https://github.com/user-attachments/assets/cb22519e-ee29-49b4-96dc-d61070c56112"/>
+
+<br>
+
 <div align="center">
 
 # 🗣️ 레츠톡 (Ret's talk)
