@@ -4,7 +4,7 @@
 
 - [[👨‍💻 그라운드룰|👨‍💻 그라운드룰]]
 - [[📌 컨벤션|📌 컨벤션]]
-- [[🎨 기획/디자인|🎨 기획/디자인]]
+- [🎨 기획/디자인](https://www.figma.com/design/zMfreNb94N10uKDHizHXF5/Ret's-Talk?node-id=66-1872&t=C78fv57BD0ACgwct-1)
 
 ### 📃 백로그
 - [백로그](https://github.com/orgs/boostcampwm-2024/projects/121)
