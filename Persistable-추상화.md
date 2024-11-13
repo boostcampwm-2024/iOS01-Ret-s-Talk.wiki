@@ -5,12 +5,12 @@
 데이터를 로컬에 저장할 수 있음에 대한 추상화로 `Persistable`이라는 프로토콜을 생성하였습니다.
 
 ```swift
-protocol Persistable {
-    func add<Entity: NSManagedObject>(entityProvider: (NSManagedObjectContext) -> Entity) async throws -> Entity
-    func fetch<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) throws -> [NSManagedObject]
+protocol CoreDataPersistable {
+    func add<Entity: NSManagedObject>(entityProvider: (NSManagedObjectContext) -> Entity) throws -> Entity
+    func fetch<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) async throws -> [NSManagedObject]
     func update<Entity: NSManagedObject>(entity: Entity, updateHandler: (Entity) -> Void) throws -> Entity
     func delete<Entity: NSManagedObject>(entity: Entity) throws
-    func delete<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) throws
+    func delete<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) async throws
 }
 ```
 
