@@ -18,7 +18,7 @@
 
 |핵심기술|링크|
 |----|----------------------|
-|`#`|[]()|
+|`#CoreData`|[Persistable 추상화](https://github.com/boostcampwm-2024/iOS01-Ret-s-Talk/wiki/Persistable-%EC%B6%94%EC%83%81%ED%99%94)|
 
 <br> 
 
