@@ -5,12 +5,16 @@
 데이터를 로컬에 저장할 수 있음에 대한 추상화로 `Persistable`이라는 프로토콜을 생성하였습니다.
 
 ```swift
-protocol CoreDataPersistable {
-    func add<Entity: NSManagedObject>(entityProvider: (NSManagedObjectContext) -> Entity) throws -> Entity
-    func fetch<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) async throws -> [NSManagedObject]
+protocol Persistable {
+    /// CREATE
+    func add<Entity: NSManagedObject>(entityProvider: (NSManagedObjectContext) -> Entity) async throws -> Entity
+    /// READ
+    func fetch<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) throws -> [NSManagedObject]
+    /// UPDATE
     func update<Entity: NSManagedObject>(entity: Entity, updateHandler: (Entity) -> Void) throws -> Entity
+    /// DELETE
     func delete<Entity: NSManagedObject>(entity: Entity) throws
-    func delete<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) async throws
+    func delete<Entity: NSManagedObject>(by request: NSFetchRequest<Entity>) throws
 }
 ```
 
@@ -18,52 +22,52 @@ protocol CoreDataPersistable {
 
 # 💡 해결 과정
 
-가장 큰 문제는 추가 연산에 있습니다.
+문제는 `NSManagedObject` 생성에 있습니다.
 
-```swift
-func add<Entity: NSManagedObject>(entityProvider: (NSManagedObjectContext) -> Entity) async throws -> Entity
-```
+<img src="https://github.com/user-attachments/assets/18a68d12-bc9c-46a7-8b8e-f2042acfad2d" width=800/>
 
-`NSManagedObject`를 생성하여 Core Data에 추가할 때는 반드시 `NSManagedObjectContext`를 사용해서 생성해야 합니다.
+`NSManagedObject`를 생성하여 Core Data에 추가할 때는 반드시 `NSManagedObjectContext`를 지정해야 합니다.
 
 `NSManagedObjectContext`는 Core Data의 데이터 관리 단위이며, 생성한 `NSManagedObject` 인스턴스가 Core Data 스택의 컨텍스트에 연결되어야 해당 객체가 영구 저장소와의 상호작용을 할 수 있습니다.
 
-이를 해결하고자, 함수를 인자로 받을 때 활용할 수 있는 `Parameter` 제너릭(`NSManagedObjectContext`및 다른 것을 넣을 수 있는 값)을 둡니다.
+관건은 비즈니스 로직의 엔티티와 `NSManagedObject`를 어떻게 매핑할 것인가 입니다.
+
+힌트는 일괄 연산 API에서 얻었습니다.
+
+<img src="https://github.com/user-attachments/assets/ae4289db-1072-460b-8ac7-4859d525a064" width=900/>
+
+코어 데이터의 일괄 추가 요청(`NSBatchInsertRequest`)을 만들때, 매칭되는 엔티티의 이름과 각 속성에 넣을 값을 딕셔너리 형태로 제공해서 생성할 수 있습니다.
+
+> **💡 각 속성을 `key`, 값을 `value`로 하여 딕셔너리를 통해 변환하는 것을 각 레이어(비즈니스 로직 - 저장소)의 엔티티 매핑에서도 활용합니다.**
+
+다음과 같은 엔티티 요구사항을 만듭니다.
 
 ```swift
-func add<Parameter, Entity>(parameter: Parameter, entityProvider: (Parameter) -> Entity) async throws -> Entity
-```
-
-코드의 사용의 다음과 같아집니다.
-
-```swift
-class SomeClass {
-    var persistManager: (any Persistable)?
+protocol EntityRepresentable: Sendable {
+    /// 현재의 데이터를 기반으로 변환한 딕셔너리 값.
+    var dictionaryValue: [String: Any] { get }
+    /// 해당 엔티티를 식별하기 위해 필요한 속성 딕셔너리 값.
+    var matchingAttributes: [String: Any] { get }
     
-    func dosomething() async throws {
-        persistManager = UserDefaultsPersistManager()
-        try await persistManager?.add(parameter: (), entityProvider: { _ in
-            // entity providing code
-        })
-        
-        persistManager = CoreDataPersistManager()
-        try await persistManager?.add(parameter: context, entityProvider: { context in
-            // entity providing code
-        })
-    }
+    init(dictinary: [String: Any])
+    
+    static var entityName: String { get }
 }
 ```
 
-### 문제점
+딕셔너리를 통해 속성값을 다룰 수 있도록 합니다.
 
-`add`를 호출할 때, `parameter` 제너릭을 추론할 수 있게 해주기 위해서 인자로 활용합니다.
+그리고 CRUD의 R(fetch) 연산을 할 때 필요한 `NSFetchRequest`로 범용으로 사용할 수 있도록 추상화를 수행합니다.
 
-`Persistable`의 추상화 정도를 억지로 높였기에, 인자를 필요로 하지 않고 entity를 제공하면 되는 UserDefaults의 경우도 불필요하게 코드가 길어져 가독성을 해칩니다.
-
-또한, Core Data 구현의 경우도 외부로 노출될 필요가 없는 `context`가 `parameter` 추론을 위해 밖으로 드러나야 하기에 구조적인 손해라고 보여집니다.
-
-# 🤔 결론
-
-`Persistable`에 대해 끼워 맞추기식 추상화는 오히려 가독성과 구조적인 측면에 악영향을 줄 수 있습니다.
-
-따라서 `CoreDataPersistable`이라는 조금은 구체적인 추상을 제공합니다.
+```swift
+protocol PersistFetchRequestable<Entity> {
+    associatedtype Entity: EntityRepresentable
+    
+    var predicate: NSPredicate? { get }
+    var sortDescriptors: [NSSortDescriptor] { get }
+    /// 검색을 통해 최대로 가져올 수 있는 수.
+    var fetchLimit: Int { get }
+    /// 검색 후 데이터를 가져오는 시작점.
+    var fetchOffset: Int { get }
+}
+```
