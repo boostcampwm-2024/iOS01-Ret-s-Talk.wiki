@@ -57,14 +57,12 @@ guard let description = persistentContainer.persistentStoreDescriptions.first
 
 <img src="https://i.imgur.com/pCZcHOp.png" />
 
-(추측으로는) 앞서
-
 ```swift
 persistentContainer = NSPersistentCloudKitContainer(name: name)
 
 ```
 
-를 만들어 주었고, 이로부터 CoreData는 반드시 생성이 됩니다. (올바른 name이라면)
+를 만들어 주었고, 이로부터 CoreData는 로컬에 저장된 SQLite DB로부터 생성이 됩니다. (올바른 name이라면)
 
 그래서 CloudKit을 껐다가 켰을 때 container를 재생성하고 cloudKitContaierOptions를 할당해주지만,
 
@@ -73,7 +71,7 @@ description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(cont
 
 ```
 
-기존의 CoreData가 바뀌는 것은 아니기 때문에, 이 경우에는 Background task로 CloudKit에 전달이 되게 됩니다.
+기존의 CoreData(SQLite DB)가 바뀌는 것은 아니기 때문에, 이 경우에는 Background task로 CloudKit에 전달이 되게 됩니다.
 
 ### CloudKit -> CoreData
 
