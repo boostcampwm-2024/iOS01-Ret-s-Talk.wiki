@@ -29,6 +29,8 @@ myCell.contentConfiguration = UIHostingConfiguration {
 
 `UIHostingConfiguration`을 사용하면서, `UIHostingController` 이 SwiftUI의 뷰를 ViewController로 취급하여 사용하는 것처럼, UIHostingConfiguration도 뷰컨트롤러를 생성하는 것이 아닐까 생각했습니다. 이로 인해 생성되는 모든 셀 내부에 뷰컨트롤러가 포함되는가?하는 우려를 하게되었습니다.
 
+<br><br><br>
+
 # 💡 해결 과정
 
 ## HostingConfiguration 동작 이해
@@ -53,6 +55,8 @@ myCell.contentConfiguration = UIHostingConfiguration {
 `UIHostingConfiguration`은 **UIKit에서 SwiftUI 뷰**를 **간단하게 UI 구성 요소로 설정해줍니다**. `UIHostingConfiguration`은 **뷰 컨트롤러를 생성하지 않으며,** `UITableViewCell`이나 `UICollectionViewCell`의 콘텐츠 구성을 할 때 사용될 수 있습니다.
 
 따라서 `UIViewController`의 생성과 관련된 메모리나 성능 오버헤드를 걱정할 필요가 없겠다는 판단을 했습니다.
+
+<br><br><br>
 
 # 📜 참고 자료
 
