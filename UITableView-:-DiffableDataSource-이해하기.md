@@ -24,7 +24,7 @@
 <br>
 
 
-## 2. 셀 스냅샷 반영
+## 2.DiffableDataSource 적용 후 
 
 ### 배경
 
