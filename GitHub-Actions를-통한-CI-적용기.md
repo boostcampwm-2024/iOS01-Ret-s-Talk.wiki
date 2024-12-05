@@ -11,11 +11,11 @@ CI와 CD는 서로 다른 목표를 가지고 있지만, 현재 상황에서 지
 
 저희는 GitHub Actions를 활용하여 Xcode 빌드와 테스트를 자동화하려는 경험을 추가하고자 합니다.
 
-https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65
+[참고한 블로그](https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65)
 
 위와 같이 CI를 설정하면, GitHub Actions에서 Xcode를 빌드하고 프로젝트를 실행하기 때문에 다른 사람들의 컴퓨터에서 프로젝트가 정상적으로 열리는지 따로 확인할 필요가 없습니다. 이러한 CI 환경이 구축되어 있다면 더욱 편리할 것이라고 생각했습니다.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/a2ff5343-e473-401d-84b2-f44021af4e89/image.png)
+![image](https://github.com/user-attachments/assets/5b44d74f-ba8a-4120-bf00-9f93496d026d)
 
 <aside>
 
@@ -25,7 +25,7 @@ https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9
 
 ## 프로젝트 문제 예시
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/ecaa5e39-bf44-42f7-9979-2bbd520e55be/image.png)
+![image](https://github.com/user-attachments/assets/89d3773a-ee01-433a-ae36-5060bebb67d8)
 
 현재 저희 팀은 각 기능을 Develop 브랜치에서 가져와 작업을 진행하고 있습니다.
 
@@ -58,6 +58,7 @@ https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9
 
 <aside>
 ⚠️
+
 
 기능을 병합(Merge)한 후 Develop 브랜치가 정상적으로 빌드되는지 확인합니다.
 
@@ -133,15 +134,14 @@ name: Build Test
 아직 1개의 Action Flow만 있지만, `Build Test`, `Lint Test`, `TestPlan Test` 등 여러 가지 Action을 추가할 수 있기 때문에 각 Action을 식별할 수 있는 **명확한 이름**을 설정해야 합니다. 
 
 <aside>
-⚠️
 
-예를 들어 release 되거나 할때는 release 테스트 등을 하고 해당 부분만 확인 할 수 있겠죠?
+⚠️ 예를 들어 release 되거나 할때는 release 테스트 등을 하고 해당 부분만 확인 할 수 있겠죠?
 
 </aside>
 
 `Action Name`을 지정하면 다음과 같이 각 Test들의 동작 여부를 확인할 수 있습니다.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/a63b6434-a696-40dc-9265-72e9ddb3619a/image.png)
+![image](https://github.com/user-attachments/assets/97131779-0e7c-4915-9e4f-bee8d92bf360)
 
 ### 2. on: Trigger 조건
 
@@ -229,11 +229,9 @@ job 실행될 task들을 나타냅니다
 
 위 코드에서는 각 두개의 테스크가 있는데 아래와 같이 됩니다.
 
-![이미지 출처: [[https://sujinnaljin.medium.com/ci-cd-github-actions-를-이용한-xcode-build-test-자동화-73b90a3dcc65](https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65)](https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65)](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/f372ebea-b8b0-43fa-a476-3a32c5efce64/image.png)
-
+![image](https://github.com/user-attachments/assets/c8a07996-595e-4814-b8bb-db5f15833bbb)
 이미지 출처: [https://sujinnaljin.medium.com/ci-cd-github-actions-를-이용한-xcode-build-test-자동화-73b90a3dcc65](https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65)
-
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/a7ad1dfa-587f-4a5d-a332-29e7f5fa45f9/image.png)
+![image](https://github.com/user-attachments/assets/29d8b51b-871a-499d-9bc0-771019f3afe9)
 
 - Checkout
 
@@ -296,13 +294,13 @@ macos-latest에서는 최신 Xcode 버전이 적용되지만, 이 버전에서�
 
 이 경우, GitHub Action을 실행하게 되면 아래와 같이 에러가 발생했습니다.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/70b028dc-bf8b-4ee4-aa31-38bdc76f0154/image.png)
+![image](https://github.com/user-attachments/assets/99cde453-b8e2-4780-986c-1220e0105b67)
 
 주요한 문제점은 `Validate plug-in “SwiftLintBuildToolPlugin” in package “swiftlintplugins”`입니다.
 
 그래서 확인해보니 아래와 같이 Target에 있는 부분을 CI가 검증을 못하고 있었습니다.
 
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d9e67253-c702-4873-aa5e-b2931f38796d/f18edf39-b83b-4598-8384-590c66202c82/image.png)
+![image](https://github.com/user-attachments/assets/ad93cc91-a1a2-4c8d-834b-b3305a61b440)
 
 해결책은 역시 공식 문서에 있었습니다.
 
