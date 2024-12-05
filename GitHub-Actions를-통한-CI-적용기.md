@@ -23,8 +23,7 @@ CI와 CD는 서로 다른 목표를 가지고 있지만, 현재 상황에서 지
 
 </aside>
 
-
-<br>
+<br><br><br>
 
 ## 프로젝트 문제 예시
 
@@ -66,7 +65,7 @@ CI와 CD는 서로 다른 목표를 가지고 있지만, 현재 상황에서 지
 </aside>
 
 
-<br>
+<br><br><br><br><br>
 
 
 # 💡 해결 과정
@@ -95,7 +94,7 @@ Action yml 파일에서 중요한 세 가지 요소는 다음과 같습니다.
 </aside>
 
 
-<br>
+<br><br><br>
 
 ## 📜 소스 파일 분석
 
@@ -131,6 +130,8 @@ jobs:
 
 위와 같이 소스 파일을 넣었다면, **Action Flow**의 이름을 지정하는 부분을 다음과 같이 설정할 수 있습니다.
 
+<br><br>
+
 ### 1. **Action Name 설정**
 
 ```yaml
@@ -150,6 +151,8 @@ name: Build Test
 `Action Name`을 지정하면 다음과 같이 각 Test들의 동작 여부를 확인할 수 있습니다.
 
 ![image](https://github.com/user-attachments/assets/97131779-0e7c-4915-9e4f-bee8d92bf360)
+
+<br><br>
 
 ### 2. on: Trigger 조건
 
@@ -174,6 +177,8 @@ on:
 - pull_request **이벤트**: main과 develop 브랜치로 **PR을 요청**할 때
 
 으로 설정하게 되면 develop에 PR을 요청하게 되면 해당하는 `Action이 실행`됩니다.
+
+<br><br>
 
 ### 3. jobs: 실행할 동작들
 
@@ -213,6 +218,8 @@ job이 실행될 환경을 설정합니다.
 
 그래서 macos-15로 os 버전을 15로 강제해줬습니다.
 
+<br><br>
+
 ### 4. steps: job에서 작동할 Task 들
 
 - steps:
@@ -237,8 +244,11 @@ job 실행될 task들을 나타냅니다
 
 위 코드에서는 각 두개의 테스크가 있는데 아래와 같이 됩니다.
 
-![image](https://github.com/user-attachments/assets/c8a07996-595e-4814-b8bb-db5f15833bbb)
+![image](https://github.com/user-attachments/assets/ab6fce05-7b92-44d1-a484-7f17fdeca48b)
 이미지 출처: [https://sujinnaljin.medium.com/ci-cd-github-actions-를-이용한-xcode-build-test-자동화-73b90a3dcc65](https://sujinnaljin.medium.com/ci-cd-github-actions-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-xcode-build-test-%EC%9E%90%EB%8F%99%ED%99%94-73b90a3dcc65)
+
+<br>
+
 ![image](https://github.com/user-attachments/assets/29d8b51b-871a-499d-9bc0-771019f3afe9)
 
 - Checkout
@@ -305,13 +315,13 @@ macos-latest에서는 최신 Xcode 버전이 적용되지만, 이 버전에서�
 
 이 경우, GitHub Action을 실행하게 되면 아래와 같이 에러가 발생했습니다.
 
-![image](https://github.com/user-attachments/assets/99cde453-b8e2-4780-986c-1220e0105b67)
+![image](https://github.com/user-attachments/assets/6ec5249c-e9da-4f86-a293-6e3243dc2be8)
 
 주요한 문제점은 `Validate plug-in “SwiftLintBuildToolPlugin” in package “swiftlintplugins”`입니다.
 
 그래서 확인해보니 아래와 같이 Target에 있는 부분을 CI가 검증을 못하고 있었습니다.
 
-![image](https://github.com/user-attachments/assets/ad93cc91-a1a2-4c8d-834b-b3305a61b440)
+![image](https://github.com/user-attachments/assets/352ceebb-df66-4c92-984e-fff030bf6226)
 
 해결책은 역시 공식 문서에 있었습니다.
 
