@@ -1,4 +1,4 @@
-## 기존 Local CoreData 영구 저장소를 iCloud에 연동 가능하도록 수정함.
+## 기존 Local CoreData 영구 저장소를 iCloud에 연동 가능하도록 수정
 
 이는 기존에
 
